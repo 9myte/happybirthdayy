@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Almost Legal ;p</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <canvas id="lilies-canvas" style="opacity: 0" aria-label="Glowing neon pink ASCII lilies bouquet"></canvas>
+    <audio id="lovers-rock-audio" preload="none" src="assets/songs/lovers-rock.mp3"></audio>
+    <audio id="better-in-the-dark-audio" preload="none" src="assets/songs/better-in-the-dark.mp3"></audio>
+    <section class="song-menu is-visible is-open" aria-label="Choose a song" aria-hidden="false" style="opacity: 1">
+      <div class="song-menu__vignette" aria-hidden="true"></div>
+      <header class="song-menu__header">
+        <h1 class="sr-only">Pick a song</h1>
+        <div id="ascii-title" class="song-menu__ascii-title" role="img" aria-label="Pick a song"></div>
+      </header>
+      <article class="song-card song-card--lovers" data-song="lovers">
+        <button class="song-meta" type="button" aria-label="Choose Lovers Rock by TV Girl">
+          <span class="song-meta__title">Lovers Rock</span>
+          <span class="song-meta__artist">TV Girl</span>
+        </button>
+        <canvas class="song-art" data-source="idrk/assets/embrace.png" data-density="100" data-anchor="bottom-right" data-breath="1.0" data-pulse="1.1" data-glow="0.62" data-brightness="1.56" aria-hidden="true"></canvas>
+      </article>
+      <article class="song-card song-card--dark" data-song="dark">
+        <button class="song-meta" type="button" aria-label="Choose Better in the Dark by TV Girl">
+          <span class="song-meta__title">Better in the Dark</span>
+          <span class="song-meta__artist">TV Girl</span>
+        </button>
+        <canvas class="song-art" data-source="idrk/assets/betterinthedark.png" data-density="120" data-anchor="bottom-left" data-breath="1.0" data-pulse="0.6" data-glow="0.72" data-brightness="1.70" aria-hidden="true"></canvas>
+      </article>
+    </section>
+    <section class="song-page" aria-label="Selected song page" aria-hidden="true" inert style="display: none">
+      <h2 class="cake-title" aria-label="Happyyy 17th Birthdayyy!¡!">
+        <span class="sr-only">Happyyy 17th Birthdayyy!¡!</span>
+        <div id="cake-ascii-title" class="cake-title__ascii" role="img" aria-label="Happyyy 17th Birthdayyy!¡!"></div>
+      </h2>
+      <div class="cake-scene" aria-hidden="true">
+        <img class="cake-scene__gif" data-src="cake/birthday-cake.gif" alt="" draggable="false" />
+      </div>
+      <p class="cake-wish">make a wishhh</p>
+      <button class="cake-letter" type="button" aria-label="Open birthday letter" aria-expanded="false" aria-controls="letter-modal">
+        <img class="cake-letter__cat" src="assets/images/letter-cat.png" alt="" draggable="false" />
+        <img class="cake-letter__img" src="assets/images/letter-envelope.png" alt="" draggable="false" />
+      </button>
+      <div class="cake-sticker" aria-hidden="true">
+        <img src="assets/images/strawberry-cat.png" alt="" draggable="false" loading="lazy" decoding="async" />
+      </div>
+      <div class="cake-sticker cake-sticker--bouquet" aria-hidden="true">
+        <img src="assets/images/bouquet-cat.png" alt="" draggable="false" loading="lazy" decoding="async" />
+      </div>
+      <figure class="cake-polaroid" aria-label="Birthday cat photo">
+        <div class="cake-polaroid__frame">
+          <img src="assets/images/birthday-cat.jpg" alt="Cute birthday cat celebrating with a cake and heart balloon" loading="lazy" decoding="async" draggable="false" />
+        </div>
+      </figure>
+      <div class="cake-lyrics" id="cake-lyrics" aria-live="off" aria-hidden="true" data-cue="none"></div>
+    </section>
+    <figure class="vinyl-player">
+      <div class="vinyl-player__stage">
+        <div class="vinyl-player__sleeve">
+          <img id="vinyl-sleeve-cover" alt="" draggable="false" />
+        </div>
+        <button class="vinyl-record" id="vinyl-play-pause" type="button" aria-label="Play song" aria-pressed="false" title="Play song">
+          <span class="vinyl-record__grooves"></span>
+          <div class="vinyl-record__label">
+            <img id="vinyl-cover" alt="" draggable="false" />
+          </div>
+        </button>
+      </div>
+    </figure>
+  </main>
+  <svg class="motion-filters" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="mb-flower" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="mb-flower-blur" in="SourceGraphic" stdDeviation="0 0" edgeMode="none" />
+      </filter>
+      <filter id="mb-menu-title" x="-35%" y="-18%" width="170%" height="136%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="mb-menu-title-blur" in="SourceGraphic" stdDeviation="0 0" edgeMode="none" />
+      </filter>
+      <filter id="mb-menu-lovers" x="-55%" y="-25%" width="210%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="mb-menu-lovers-blur" in="SourceGraphic" stdDeviation="0 0" edgeMode="none" />
+      </filter>
+      <filter id="mb-menu-dark" x="-55%" y="-25%" width="210%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="mb-menu-dark-blur" in="SourceGraphic" stdDeviation="0 0" edgeMode="none" />
+      </filter>
+      <filter id="mb-menu-up" x="-12%" y="-40%" width="124%" height="180%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="mb-menu-up-blur" in="SourceGraphic" stdDeviation="0 0" edgeMode="none" />
+      </filter>
+      <filter id="mb-page" x="-12%" y="-40%" width="124%" height="180%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="mb-page-blur" in="SourceGraphic" stdDeviation="0 0" edgeMode="none" />
+      </filter>
+    </defs>
+  </svg>
+  <div class="letter-modal" id="letter-modal" role="dialog" aria-modal="true" aria-label="Birthday letter" aria-hidden="true" hidden>
+    <div class="letter-modal__backdrop" data-letter-close></div>
+    <article class="letter-modal__sheet">
+      <header class="letter-modal__header">
+        <span class="letter-modal__tag">for your 17th</span>
+        <button class="letter-modal__close" type="button" aria-label="Close letter" data-letter-close>[close]</button>
+      </header>
+      <div class="letter-modal__content" id="letter-body">
+        <p class="letter-line" style="--li:0">01/01/2027</p>
+        <p class="letter-line letter-line--gap" style="--li:1">Dear Sattasi,</p>
+        <p class="letter-line letter-line--gap" style="--li:2">Heyyyyy Happyy Birthdayyyyy,</p>
+        <p class="letter-line letter-line--gap" style="--li:3">Almost "legal" lmao. I wish you the happiest birthday you've ever had and hope you get everything you silently wish for.</p>
+        <p class="letter-line letter-line--gap" style="--li:4">Thank you for being the best part of my life. And always remember, you are more than enough just as you are. Don't ever shrink yourself for anyone.</p>
+        <p class="letter-line letter-line--gap" style="--li:5">Genuinely, you deserve all the happiness in the world.</p>
+        <p class="letter-line letter-line--gap" style="--li:6">Stay safe and enjoy your special day!</p>
+        <p class="letter-line letter-line--sign" style="--li:7">With love,<br />Gadha</p>
+      </div>
+      <div class="letter-modal__footer" aria-hidden="true">· · ✧ · ·</div>
+    </article>
+  </div>
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true"></div>
+  <script>
+    (function () {
+      var curtain = document.getElementById("intro-curtain");
+      if (!curtain) return;
+      if (new URLSearchParams(window.location.search).has("t")) {
+        curtain.remove();
+        return;
+      }
+      var revealed = false;
+      var deadline = performance.now() + 4500;
+      function reveal() {
+        if (revealed) return;
+        revealed = true;
+        curtain.classList.add("is-fading");
+        var cleanup = function () { curtain.remove(); };
+        curtain.addEventListener("transitionend", cleanup, { once: true });
+        setTimeout(cleanup, 6300);
+      }
+      function waitReady() {
+        var cardsReady = document.querySelectorAll('.song-card[data-art-ready="true"]').length >= 2;
+        var titleReady = Boolean(document.querySelector("#ascii-title canvas"));
+        var smokeReady = Boolean(window.__SMOKE_READY__);
+        if ((cardsReady && titleReady && smokeReady) || performance.now() >= deadline) {
+          requestAnimationFrame(function () { requestAnimationFrame(reveal); });
+          return;
+        }
+        requestAnimationFrame(waitReady);
+      }
+      requestAnimationFrame(waitReady);
+    })();
+  </script>
+  <script src="ascii-text.js"></script>
+  <script src="lyrics-data.js"></script>
+  <script src="lyrics.js" defer></script>
+  <script src="app.js"></script>
+  <script src="cursor.js" defer></script>
+</body>
+</html>
